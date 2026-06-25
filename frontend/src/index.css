@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap");
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { font-size: 16px; }
+
+  body {
+    background-color: #020B18;
+    color: #EAF4FF;
+    font-family: "Inter", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin: 0;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(25, 211, 243, 0.25);
+    color: #EAF4FF;
+  }
+}
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.1);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(25,211,243,0.35);
+}
+.card-hover {
+  transition: transform 220ms cubic-bezier(0.4,0,0.2,1),
+              box-shadow 220ms cubic-bezier(0.4,0,0.2,1),
+              background-color 220ms cubic-bezier(0.4,0,0.2,1);
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.55);
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  color: #94A7BD;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  position: relative;
+  transition: color 200ms, background-color 200ms;
+  text-decoration: none;
+  user-select: none;
+}
+.nav-item:hover {
+  color: #EAF4FF;
+  background-color: rgba(12,39,68,0.7);
+}
+.nav-item.active {
+  color: #EAF4FF;
+  background-color: rgba(25,211,243,0.08);
+}
+.nav-item.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20%;
+  height: 60%;
+  width: 3px;
+  background: #19D3F3;
+  border-radius: 0 3px 3px 0;
+}
+.dot-success { background: #22D3A3; }
+.dot-warning { background: #F59E0B; }
+.dot-muted   { background: #566E8A; }
