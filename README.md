@@ -298,15 +298,3 @@ backend/.env.example
 frontend/.env.example
 supabase/schema.sql
 ```
-
-## Known Limitations
-
-- Scanned or image-only PDFs require OCR, which is not implemented.
-- Local CPU inference can be slow on low-memory laptops.
-- Small local models may produce less detailed answers than larger hosted models.
-- Changing embedding models requires recreating the Pinecone index and reindexing papers.
-- Summary quality depends on extracted chunk previews.
-
-## License
-
-No license has been selected yet. Add a license before publishing if you want others to reuse or modify the project.
