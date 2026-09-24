@@ -162,7 +162,7 @@ Create `backend/.env` from `backend/.env.example`:
 SUPABASE_URL=
 SUPABASE_ANON_KEY=
 SUPABASE_SERVICE_ROLE_KEY=
-SUPABASE_PDF_BUCKET=paperlens-pdfs
+SUPABASE_PDF_BUCKET=
 MAX_PDF_UPLOAD_MB=25
 
 PDF_CHUNK_SIZE_WORDS=800
@@ -182,9 +182,9 @@ SUMMARY_CHUNKS_PER_GROUP=5
 SUMMARY_MAX_GROUP_CHARS=6000
 
 PINECONE_API_KEY=
-PINECONE_INDEX_NAME=paperlens
-PINECONE_CLOUD=aws
-PINECONE_REGION=us-east-1
+PINECONE_INDEX_NAME=
+PINECONE_CLOUD=
+PINECONE_REGION=
 PINECONE_METRIC=cosine
 PINECONE_TIMEOUT_SECONDS=30
 
@@ -272,28 +272,6 @@ http://localhost:5173
 7. Pinecone retrieves matching chunks filtered by `user_id` and `paper_id`.
 8. Retrieved context is sent to Ollama `qwen2.5:1.5b`.
 9. The answer and citations are returned to the frontend and saved in history.
-
-## GitHub Upload Notes
-
-Before committing, verify ignored files are not staged:
-
-```powershell
-git status
-```
-
-Do not commit:
-
-```text
-backend/.env
-frontend/.env.local
-backend/runtime_settings.json
-frontend/node_modules
-frontend/dist
-```
-
-Commit:
-
-```text
 backend/.env.example
 frontend/.env.example
 supabase/schema.sql
